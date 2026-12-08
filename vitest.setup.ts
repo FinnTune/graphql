@@ -2,11 +2,11 @@ import '@testing-library/jest-dom/vitest'
 import React from 'react'
 import { beforeEach, vi } from 'vitest'
 
-// Recharts' ResponsiveContainer needs all three of these under jsdom, which
-// implements none of them: ResizeObserver to detect size changes, a non-zero
-// getBoundingClientRect so it doesn't render a 0x0 chart, and non-zero
-// offsetWidth/offsetHeight so axis tick labels measure as fitting (jsdom
-// never performs real layout, so these are normally always 0/undefined).
+// Recharts' ResponsiveContainer needs these under jsdom, which implements no
+// real layout: ResizeObserver to detect size changes and non-zero measurements
+// for both the chart container and its axis tick labels. Recharts 3.11.3 measures
+// containers via clientWidth/clientHeight instead of getBoundingClientRect, so
+// mock all of them (jsdom normally reports 0/undefined for layout properties).
 // Re-applied before every test, not just once at file load, since some other
 // test file's DOM/global cleanup has been observed to undo a one-time setup.
 function installRechartsJsdomPolyfills() {
@@ -29,6 +29,8 @@ function installRechartsJsdomPolyfills() {
     toJSON() {},
   })
 
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 600 })
+  Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 300 })
   Object.defineProperty(HTMLElement.prototype, 'offsetWidth', { configurable: true, value: 100 })
   Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { configurable: true, value: 20 })
 }
