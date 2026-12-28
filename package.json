@@ -46,7 +46,7 @@
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "countries-and-timezones": "^3.11.0",
+    "countries-and-timezones": "^3.13.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",
